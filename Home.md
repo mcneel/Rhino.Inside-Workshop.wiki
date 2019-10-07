@@ -17,7 +17,7 @@ To get the most from this workshop, you should have a basic understanding of C#,
 All software will need be installed prior to arriving at the masterclass. Please note, if you haven't already installed Visual Studio or Unreal Engine, they will take up about 20-30GB of hard drive space on your computer.
 
 ## Masterclass Agenda
-1. Masterclass Overview
+1. [Masterclass Overview](https://github.com/mcneel/Rhino.Inside.UE-Workshop/wiki/Masterclass-Overview)
 2. Sample-1
 3. Sample-2
 4. Sample-3
