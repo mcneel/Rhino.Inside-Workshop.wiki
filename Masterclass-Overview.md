@@ -34,3 +34,7 @@ Given these requirements, there are a few more situations where it might be diff
 * The application uses the Mono Runtime. This means that RhinoCommon will most likely work, but Grasshopper's API will not.
 * The application uses custom AppDomains to load assemblies.
 
+## Masterclass Samples
+1. Sample-1: Getting Started with Rhino.Inside. This sample covers how to integrate all of the necessary code in to get Rhino.Inside working in a Console application.
+2. Sample-2: Rhino.Inside Unreal Engine - Part 1. This sample covers how to get Rhino.Inside Unreal Engine and do some very basic operations.
+3. Sample-3: Rhino.Inside Unreal Engine - Part 2. This sample covers how to get Rhino.Inside Unreal Engine and interact with the Grasshopper UI. 
