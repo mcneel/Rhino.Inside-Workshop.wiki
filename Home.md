@@ -8,11 +8,18 @@ In addition to reviewing the minimal elements necessary to run Rhino inside a ho
 ## Skill Level
 To get the most from this workshop, you should have a basic understanding of C#, Rhinoceros, and Grasshopper.
 
-## Required Software
+## Required Software 
 * Windows 10, 8, 7 SP1
 * Microsoft Visual Studio 2017
 * Rhino3d 7 (WIP)
 * Unreal Engine 4.23
 
 All software will need be installed prior to arriving at the masterclass. Please note, if you haven't already installed Visual Studio or Unreal Engine, they will take up about 20-30GB of hard drive space on your computer.
+
+## Masterclass Agenda
+1. Masterclass Overview
+2. Sample-1
+3. Sample-2
+4. Sample-3
+5. Roll your own and Q&A
 
