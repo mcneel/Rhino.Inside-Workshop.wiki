@@ -4,9 +4,21 @@ This part of the masterclass will cover all of the topics relevant to the Rhino.
 ## What is Rhino.Inside?
 [Rhino.Inside](https://www.rhino3d.com/inside)® is an open source Rhino WIP project which allows Rhino and Grasshopper to run inside other 64-bit Windows applications such as Revit, AutoCAD, etc.
 It is now possible to:
-
 * Start Rhino and Grasshopper as an add-in to other applications.
 * Drive the host application with Grasshopper definitions.
 * Use the host's APIs in a Grasshopper and Rhino plug-in.
 * Use Rhino's APIs in the host's plug-ins.
 * Create native objects in the host application with Rhino and Grasshopper.
+
+## In which applications does Rhino.Inside currently run?
+* [Console Applications](https://github.com/mcneel/rhino.inside/tree/master/ConsoleApps)
+* [WinForms / ETO Applications](https://github.com/mcneel/rhino.inside/tree/master/DotNet)
+* [Autodesk Revit](https://github.com/mcneel/rhino.inside/tree/master/Autodesk/Revit)
+* [Autodesk AutoCAD](https://github.com/mcneel/rhino.inside/tree/master/Autodesk/AutoCAD)
+* [Bricsys BricsCAD](https://github.com/mcneel/rhino.inside/tree/master/Bricsys/BricsCAD)
+* [CPython](https://github.com/mcneel/rhino.inside/tree/master/CPython)
+* [JavaScript (Node.js, Electron, CefSharp)](https://github.com/mcneel/rhino.inside/tree/master/JavaScript)
+* [Microsoft Excel](https://github.com/mcneel/rhino.inside/tree/master/Microsoft/Excel)
+* [Unity 3d](https://github.com/mcneel/rhino.inside/tree/master/Unity)
+* [Unreal Engine](...)
+
