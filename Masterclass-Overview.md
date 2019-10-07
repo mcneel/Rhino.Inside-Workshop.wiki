@@ -21,4 +21,16 @@ It is now possible to:
 * [Microsoft Excel](https://github.com/mcneel/rhino.inside/tree/master/Microsoft/Excel)
 * [Unity 3d](https://github.com/mcneel/rhino.inside/tree/master/Unity)
 * [Unreal Engine](...)
+* Others?
+
+## What are the main requirements to getting Rhino.Inside to work in another application?
+* The application must run on Windows.
+* The application must be 64-bit.
+* The application must have a .NET API.
+* The application must use the .NET Runtime to execute plugin code.
+
+Given these requirements, there are a few more situations where it might be difficult to get Rhino.Inside to work in a host application:
+* The application's API isn't public.
+* The application uses the Mono Runtime. This means that RhinoCommon will most likely work, but Grasshopper's API will not.
+* The application uses custom AppDomains to load assemblies.
 
