@@ -23,6 +23,8 @@ It is now possible to:
 * [Unreal Engine](...)
 * Others?
 
+Here, Rhino.Inside.Revit is a special case where we've developed an 'implementation' with an installer.
+
 ## What are the main requirements to getting Rhino.Inside to work in another application?
 * The application must run on Windows.
 * The application must be 64-bit.
@@ -33,6 +35,8 @@ Given these requirements, there are a few more situations where it might be diff
 * The application's API isn't public.
 * The application uses the Mono Runtime. This means that RhinoCommon will most likely work, but Grasshopper's API will not.
 * The application uses custom AppDomains to load assemblies.
+
+In some very special cases, we're trying this with host applications which only have a C++ API.
 
 ## Masterclass Samples
 1. Sample-1: Getting Started with Rhino.Inside. This sample covers how to integrate all of the necessary code in to get Rhino.Inside working in a Console application.
