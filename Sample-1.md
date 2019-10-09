@@ -162,7 +162,8 @@ namespace Sample_1
 
 ```
 
-## 4. Debug the sample by pressing the `Start` button in Visual Studio.
+## 4. Debug the sample. 
+Press the `Start` button in Visual Studio.
 
 ![image](https://user-images.githubusercontent.com/1014562/66477712-fce05680-ea98-11e9-9e35-9e7a6a96a557.png)
 
