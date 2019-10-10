@@ -3,7 +3,7 @@ In this sample, we create a .NET Framework Console Application which demonstrate
 
 ## 1. Create a 64-bit Console Application.
 
-  1.1 Open Visual Studio 2017 and create a new .NET Framework Console Application.
+  [1.1]() Open Visual Studio 2017 and create a new .NET Framework Console Application.
 
 ![image](https://user-images.githubusercontent.com/1014562/66470778-8f2d2e00-ea8a-11e9-8b92-ca4db2bdba85.png)
 
