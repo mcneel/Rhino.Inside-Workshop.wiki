@@ -18,7 +18,8 @@ All software will need be installed prior to arriving at the masterclass. Please
 
 ## Masterclass Agenda
 1. [Masterclass Overview](https://github.com/mcneel/Rhino.Inside.UE-Workshop/wiki/Masterclass-Overview)
-2. Sample-1
+2. [Anatomy of a Rhino.Inside enabled Application](https://github.com/mcneel/Rhino.Inside-Workshop/wiki/Anatomy-of-a-Rhino.Inside-Enabled-Project)
+3. [Sample-1](https://github.com/mcneel/Rhino.Inside-Workshop/wiki/Sample-1)
 3. Sample-2
 4. Sample-3
 5. Roll your own and Q&A
