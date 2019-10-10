@@ -1,5 +1,5 @@
 * [Home](https://github.com/mcneel/Rhino.Inside-Workshop/wiki)
-* [Overview](https://github.com/mcneel/Rhino.Inside-Workshop/wiki/Masterclass-Overview)
+* [Overview](https://github.com/mcneel/Rhino.Inside-Workshop/wiki/Overview)
 * [Anatomy of a Rhino.Inside Application](https://github.com/mcneel/Rhino.Inside-Workshop/wiki/Anatomy-of-a-Rhino.Inside-Enabled-Project)
 * Samples
   * [Sample-1](https://github.com/mcneel/Rhino.Inside-Workshop/wiki/Sample-1)
