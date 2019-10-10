@@ -1,4 +1,4 @@
-# Rhino.Inside Sample-1: A basic Console Application
+# Rhino.Inside Sample-1: A basic console application
 In this sample, we create a .NET Framework Console Application which demonstrates the basic elements needed to call into Rhino. In this sample, Rhino runs in the background.
 
 ## 1. Create a 64-bit Console Application.
