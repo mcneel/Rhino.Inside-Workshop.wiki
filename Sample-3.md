@@ -10,3 +10,20 @@ We evaluated the library and found it to have sufficient functionality to begin 
 
 ## 1. Setup the USharp library
 Please ensure you've setup the Usharp library according to these instructions: https://github.com/mcneel/Rhino.Inside-Workshop/wiki/Setup#unreal-engine-423-and-usharp-setup
+
+## 2. Create a new Unreal Engine C# project
+
+* Open the Unreal Engine Editor, 
+* navigate to the `New Project` tab, 
+* navigate to the `C#` tab, 
+* click on the `Blank` template, 
+* enter a folder and project name, press `Create Project`
+* When prompted to compile the C# project, click `Yes`.
+
+![image](https://user-images.githubusercontent.com/1014562/66646190-c1bf5e00-ec25-11e9-8fa4-091be20d3364.png)
+
+USharp handles the creation of an Unreal Engine C# project, including `.sln` and `.csproj` files and an Unreal Engine `.uproject` file. The C# project can be found in the `Managed` directory.
+
+## 3. Add the Rhino.Inside NuGet package to the C# Project
+  ##### 3.1 Open the project solution file. This will be in the `Managed` directory created by USharp in step 2.
+  ##### 3.2 In the Visual Studio Solution Explorer, right-click on `_ProjectName_ > References` and select `Manage NuGet Packages...` to open the NuGet Packages Manager.
