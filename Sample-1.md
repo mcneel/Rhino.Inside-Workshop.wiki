@@ -149,7 +149,10 @@ rhinoCore.run();
 
 ![image](https://user-images.githubusercontent.com/1014562/66638318-faa30700-ec14-11e9-8112-73745cb2a732.png)
 
-> NOTE: If you'd like to get rid of the Splash screen, you can pass in a command line argument to the `RhinoCore` object. We could add that directly as a `new string[] { "/NOSPLASH" }` instead of the `args` in the `RhinoCore` constructor, but let's instead simulate this as if we were entering that information into the command line. To do this, open the properties of the project and in the `Debug` page, add `"/NOSPLASH"` to the `Command line arguments` text field under `Start options`. For more information on Rhino's command line options, please see: https://developer.rhino3d.com/guides/cpp/running-rhino-from-command-line/
+  ##### 5.5 Get rid of the Rhino Splash screen.
+If you'd like to get rid of the Splash screen, you can pass in a command line argument to the `RhinoCore` object. We could add that directly as a `new string[] { "/NOSPLASH" }` instead of the `args` in the `RhinoCore` constructor, but let's instead simulate this as if we were entering that information into the command line. To do this, open the properties of the project and in the `Debug` page, add `"/NOSPLASH"` to the `Command line arguments` text field under `Start options`. 
+
+> NOTE: For more information on Rhino's command line options, please see: https://developer.rhino3d.com/guides/cpp/running-rhino-from-command-line/
 
 ![image](https://user-images.githubusercontent.com/1014562/66638493-553c6300-ec15-11e9-8692-5b22dbcf9df8.png)
 
