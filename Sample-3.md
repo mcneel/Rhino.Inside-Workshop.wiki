@@ -50,3 +50,16 @@ static A_ProjectName_GameMode()
 
   ##### 3.3 In the `BeginPlay()` method, create a new `RhinoCore` object and run some RhinoCommon code.
 
+## 4. Debug the sample.
+By default, there is no external program associated with the project. When debugging, we should start the Unreal Engine Editor and open the appropriate `.uproject` file.
+
+  ##### 4.1 From Visual Studio Solution Explorer, right-click on the project and select `Properties`.
+  ##### 4.2 In the project properties window, go to the `Debug` page and set the 'Start Action` to `Start External Program`.
+  ##### 4.3 Click on the `Browse...` button and find the Unreal Engine Editor executable. In a default installation, this can be found in `C:\Program Files\Epic Games\UE_4.23\Engine\Binaries\Win64\UE4Editor.exe`
+  ##### 4.4 Under `Start options`, add the name path to the `.uproject` file associated with the Unreal Engine project. This is usually in the root of the project directory.  Save the solution by pressing `CTRL+S`.
+
+![image](https://user-images.githubusercontent.com/1014562/66649283-0fd85f80-ec2e-11e9-8e4c-31336086f700.png)
+
+
+
+
