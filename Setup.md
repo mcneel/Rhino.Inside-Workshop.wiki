@@ -13,4 +13,9 @@ The [USharp setup](https://github.com/pixeltris/USharp/wiki/Plugin-Setup) goes t
 
 1. Download this zip:
 2. Unzip the contents to the `C:\Program Files\Epic Games\UE_4.23\Engine\Plugins` directory. The contents should unzip into a directory named `USharp`.
-3. Run the USharp plugin installer found in `C:\Program Files\Epic Games\UE_4.23\Engine\Plugins\USharp\Binaries\Managed\PluginInstaller\PluginInstaller.exe`
+3. Open the Unreal Engine Editor. When prompted to create a new project, you should now have four project types: C++, Blueprint, Unreal Studio, and C#.
+![image](https://user-images.githubusercontent.com/1014562/66644086-5e7efd00-ec20-11e9-9225-a4dc87406743.png)
+4. Test the installation by creating a new project based on the "2D Side Scroller". Enter a folder and project name, and click `Create Project`. You will get a popup from USharp asking if you want to build the project with a prompt reading "C# game project isn't compiled. Compile it now?". Click `Yes`.
+![image](https://user-images.githubusercontent.com/1014562/66644259-c6354800-ec20-11e9-9e3f-79beadca366f.png)
+5. Play the game! Press the `Play` button or press `ALT+P`.
+![image](https://user-images.githubusercontent.com/1014562/66644373-114f5b00-ec21-11e9-8eb7-1f43727746d0.png)
