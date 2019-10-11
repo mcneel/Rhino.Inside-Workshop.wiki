@@ -2,7 +2,9 @@
 From this point forward we assume you've already installed all of the required software.
 
 ## Visual Studio 2017 Setup
+
 > NOTE: This assumes you've already installed Visual Studio 2017
+
 You should set Visual Studio 2017 to use `Package Reference` for referencing NuGet packages.
 In Visual Studio 2017, go to `Tools > Options > NuGet Package Manager`. Under `Package Management` set `Default package manager format` to `Package Reference`. If you want an option, check `Allow format selection on first package install`. Click OK.
 
