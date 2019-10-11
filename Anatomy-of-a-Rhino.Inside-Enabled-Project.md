@@ -1,4 +1,3 @@
-# Anatomy of a Rhino.Inside Enabled Project
 There are three main parts of a Rhino.Inside enabled Project:
 #### 1. **Assembly References** 
 The project should reference the necessary Rhino related assemblies which could include:
