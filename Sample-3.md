@@ -19,6 +19,7 @@ USharp handles the creation of an Unreal Engine C# project, including `.sln` and
 * navigate to the `C#` tab, 
 * click on the `Blank` template, 
 * enter a folder and project name, press `Create Project`
+> NOTE: In the rest of this tutorial, we use `_ProjectName_` as a placeholder for the name you chose for your project.
 * When prompted to compile the C# project, click `Yes`.
 
 ![image](https://user-images.githubusercontent.com/1014562/66646190-c1bf5e00-ec25-11e9-8fa4-091be20d3364.png)
