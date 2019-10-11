@@ -19,7 +19,7 @@ USharp handles the creation of an Unreal Engine C# project, including `.sln` and
 * navigate to the `C#` tab, 
 * click on the `Blank` template, 
 * enter a folder and project name, press `Create Project`
-> NOTE: In the rest of this tutorial, we use `_ProjectName_` as a placeholder for the name you chose for your project.
+> NOTE: In the rest of this tutorial, we use `Sample3` as the project name.
 * When prompted to compile the C# project, click `Yes`.
 
 ![image](https://user-images.githubusercontent.com/1014562/66646190-c1bf5e00-ec25-11e9-8fa4-091be20d3364.png)
@@ -33,23 +33,77 @@ USharp handles the creation of an Unreal Engine C# project, including `.sln` and
 Please follow step 2 of the first sample: https://github.com/mcneel/Rhino.Inside-Workshop/wiki/Sample-1#2-add-the-assembly-references-to-the-project
 
 ## 3. Write code to call Rhino.
-The Blank C# Project Template adds a `_ProjectName_GameMode.cs` file with one class which derives from `AGameMode`. This class derives (eventually) from `AActor`, which has a `BeginPlay()` method. We will add our code to call Rhino in this method.
+The Blank C# Project Template adds a `Sample3GameMode.cs` file with one class which derives from `AGameMode`. This class derives (eventually) from `AActor`, which has a `BeginPlay()` method. We will add our code to call Rhino in this method.
 
 > NOTE: For more information on the API for `AGameMode`, please check the Visual Studio Object Browser or the Unreal Engine C++ API Reference: https://docs.unrealengine.com/en-US/API/Runtime/Engine/GameFramework/AGameMode/index.html
 
 > NOTE: All class names must be prefixed with the same first letter as the class they are derived from. For example, if you are deriving from `AGameMode`, your class name should start with an `A` resulting in `AMyGameMode`. This is imposed by USharp to maintain consistency with the Unreal Engine C++ API. 
 
-  ##### 3.1 Open the `_ProjectName_GameMode.cs` file from the Visual Studio Solution Explorer.
-  ##### 3.2 In the `A_ProjectName_GameMode` class, create a `static` constructor and add assembly resolving code from the Rhino.Inside library.
+  ##### 3.1 Open the `Sample3GameMode.cs` file from the Visual Studio Solution Explorer.
+  ##### 3.2 In the `ASample3GameMode` class, create a `static` constructor and add assembly resolving code from the Rhino.Inside library.
 
 ```csharp
-static A_ProjectName_GameMode()
+static ASample3GameMode()
 {
   RhinoInside.Resolver.Initialize();
 }
 ```
+  ##### 3.3 Create a `static` variable to hold the `RhinoCore` object.
+```csharp
+// ...
+class ASample3GameMode : AGameMode
+{
+  static RhinoCore rhinoCore;
+// ...
+```
+  ##### 3.4 Override the inherited `Initialize()` public method. If you begin typing `public override ` you should see all of the inherited methods. Select `Initialize(FObjectInitializer initializer)`.
+> NOTE: the Unreal Engine Editor only calls the `Initialize(FObjectInitializer initializer)` overload. It will get called twice, once when the Editor loads, and again when the `Play` button is pressed.
+```csharp
+public override void Initialize(FObjectInitializer initializer)
+{
+  base.Initialize(initializer);
+}
+```
 
-  ##### 3.3 In the `BeginPlay()` method, create a new `RhinoCore` object and run some RhinoCommon code.
+  ##### 3.5 Create a new `RhinoCore` object in the `Initialize` method and add logic to check if Rhino is already loaded.
+```csharp
+public override void Initialize(FObjectInitializer initializer)
+{
+  base.Initialize(initializer);
+  if(rhinoCore==null)
+    rhinoCore = new Rhino.Runtime.InProcess.RhinoCore();
+}
+```
+  ##### 3.6 Create a public method to do something with RhinoCommon.
+```csharp
+public void DoSomething()
+{
+  try
+  {
+    var sphere = new Rhino.Geometry.Sphere(Rhino.Geometry.Point3d.Origin, 10);
+    var mesh = Rhino.Geometry.Mesh.CreateFromSphere(sphere, 10, 10);
+
+    FMessage.Log(ELogVerbosity.Warning, "Created a mesh with " + mesh.Vertices.Count.ToString() + " vertices and " + mesh.Vertices.Count.ToString() + " Faces.");
+  }
+  catch (System.Exception ex)
+  {
+    FMessage.Log(ELogVerbosity.Error, "Something went wrong with Rhino.Inside.");
+    FMessage.Log(ELogVerbosity.Error, ex.Message);
+  }
+}
+```
+  ##### 3.7 In the `BeginPlay()` method, add the `DoSomething()` method.
+```csharp
+protected override void BeginPlay()
+{
+  base.BeginPlay();
+
+  FMessage.Log(ELogVerbosity.Warning, "Hello from C# (" + this.GetType().ToString() + ":BeginPlay)");
+
+  DoSomething();
+
+}
+```
 
 ## 4. Debug the sample.
 By default, there is no external program associated with the project. When debugging, we should start the Unreal Engine Editor and open the appropriate `.uproject` file.
