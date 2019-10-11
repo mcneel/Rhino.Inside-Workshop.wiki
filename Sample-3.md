@@ -7,3 +7,6 @@ This being said, Unreal Engine does not meet the technical criteria for being Rh
 > This project currently isn't usable for most use cases. There are a lot of bugs and lacking features. Check back soon for updates!
 
 We evaluated the library and found it to have sufficient functionality to begin testing running Rhino and Grasshopper inside Unreal Engine.
+
+## 1. Setup the USharp library
+Please ensure you've setup the Usharp library according to these instructions: https://github.com/mcneel/Rhino.Inside-Workshop/wiki/Setup#unreal-engine-423-and-usharp-setup
