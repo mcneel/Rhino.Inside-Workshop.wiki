@@ -125,7 +125,7 @@ If no arguments are passed to the `RhinoCore` object, then the `NoWindow` defaul
 
 Let's modify the sample to show the Rhino UI.
 
-  ##### 5.1 Add `[System.STAThread]` line above the `Main` function. It should look like this:
+  ##### 5.1 Add `[System.STAThread]` line above the `Main` function. We should add this because the Rhino UI is single threaded. It should look like this:
 ```csharp
 //...
 [System.STAThread]
