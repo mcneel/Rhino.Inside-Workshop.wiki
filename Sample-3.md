@@ -206,4 +206,7 @@ USharp: Warning: Created a mesh with 92 vertices and 92 Faces.
 
 Note that the `USharp: Warning: Created a mesh with 92 vertices and 92 Faces.` is printed twice. This is because we are still calling the `DoSomething()` method in the `BeginPlay()` method in our class. By adding this action after the `Event_BeginPlay` node in the Blueprint, we are effectively calling it again.
 
+## 6. Pass Geometry from Rhino to Unreal Engine
+Until now, we've only been doing simple operations in Rhino. Now that you know how to expose methods to the Unreal Engine Blueprint System, you can add any method you like to the `Sample3Actor` class and it will show up in the Blueprint Editor. Let's make some methods that pass some geometry data.
+
 
