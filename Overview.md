@@ -1,4 +1,3 @@
-# Masterclass Overview
 This part of the masterclass will cover all of the topics relevant to the Rhino.Inside technology starting from a high level description of all of the aspects of the the technology, and the limitations that developers should be aware of when using the technology.
 
 ## What is Rhino.Inside?
