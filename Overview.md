@@ -28,17 +28,18 @@ Here, Rhino.Inside.Revit is a special case where we've developed an 'implementat
 ## What are the main requirements to getting Rhino.Inside to work in another application?
 * The application must run on Windows.
 * The application must be 64-bit.
-* The application must have a .NET API.
-* The application must use the .NET Runtime to execute plugin code.
+* The application should have a .NET API.
+* The application should use the .NET Runtime to execute plugin code.
 
 Given these requirements, there are a few more situations where it might be difficult to get Rhino.Inside to work in a host application:
 * The application's API isn't public.
-* The application uses the Mono Runtime. This means that RhinoCommon will most likely work, but Grasshopper's API will not.
+* The application uses the Mono Runtime. This means that RhinoCommon will most likely work, but Grasshopper's API will not (although there are some ways around this in the works).
 * The application uses custom AppDomains to load assemblies.
 
 In some very special cases, we're trying this with host applications which only have a C++ API.
 
 ## Masterclass Samples
-1. Sample-1: Getting Started with Rhino.Inside. This sample covers how to integrate all of the necessary code in to get Rhino.Inside working in a Console application.
-2. Sample-2: Rhino.Inside Unreal Engine - Part 1. This sample covers how to get Rhino.Inside Unreal Engine and do some very basic operations.
-3. Sample-3: Rhino.Inside Unreal Engine - Part 2. This sample covers how to get Rhino.Inside Unreal Engine and interact with the Grasshopper UI. 
+1. [Sample-1](https://github.com/mcneel/Rhino.Inside-Workshop/wiki/Sample-1): Getting Started with Rhino.Inside. This sample covers how to integrate all of the necessary code in to get Rhino.Inside working in a Console application.
+2. Sample-2: This sample shows the basic use of the RhinoWindows.dll, which includes a custom control for embedding a Rhino viewport into a WinForm or Eto application.
+3. Sample-3: Rhino.Inside Unreal Engine - Part 1. This sample covers how to get Rhino.Inside Unreal Engine and do some very basic operations. We will also look at how to expose C# functions to Unreal Engine Blueprints.
+4. Sample-4: Rhino.Inside Unreal Engine - Part 2. This sample covers how to get Rhino.Inside Unreal Engine and interact with the Grasshopper UI. 
