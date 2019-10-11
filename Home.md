@@ -19,8 +19,10 @@ All software will need be installed prior to arriving at the masterclass. Please
 ## Agenda
 1. [Overview](https://github.com/mcneel/Rhino.Inside.UE-Workshop/wiki/Overview)
 2. [Anatomy of a Rhino.Inside enabled Application](https://github.com/mcneel/Rhino.Inside-Workshop/wiki/Anatomy-of-a-Rhino.Inside-Enabled-Project)
-3. [Sample-1: A basic console application](https://github.com/mcneel/Rhino.Inside-Workshop/wiki/Sample-1)
-3. Sample-2
-4. Sample-3
-5. Roll your own and Q&A
+3. [Setup](https://github.com/mcneel/Rhino.Inside-Workshop/wiki/Setup)
+4. [Sample-1: A basic console application](https://github.com/mcneel/Rhino.Inside-Workshop/wiki/Sample-1)
+5. Sample-2: A basic application with viewport
+6. Sample-3: Rhino.Inside.UE Part 1 - Interop with Rhino and Unreal Engine Blueprints
+7. Sample-4: Rhino.Inside.UE Part 2 - Interop with Grasshopper and Unreal Engine Blueprints
+7. Roll your own and Q&A
 
