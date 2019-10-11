@@ -106,4 +106,5 @@ Press the `Start` button in Visual Studio.
 You should see a console appear and print some text related to the geometry created.
 
 ## 5. Extending the sample: Headless vs UI
-So far this example has shown you how to run Rhino without a UI, or "headless" (though we really don't like to think about headless rhinos). When you construct the `RhinoCore`, you can pass a `WindowStyle` which will determine how Rhino is used. 
+So far this example has shown you how to run Rhino without a UI, or "headless" (though we really don't like to think about headless rhinos). When you construct the [`RhinoCore`](https://developer.rhino3d.com/wip/api/RhinoCommon/html/T_Rhino_Runtime_InProcess_RhinoCore.htm), you can pass a [`WindowStyle`](https://developer.rhino3d.com/wip/api/RhinoCommon/html/T_Rhino_Runtime_InProcess_WindowStyle.htm) which will determine how Rhino is used.
+> NOTE: You can check out the RhinoCommon WIP Documentation here:  https://developer.rhino3d.com/wip/api/RhinoCommon/html/R_Project_RhinoCommon.htm
