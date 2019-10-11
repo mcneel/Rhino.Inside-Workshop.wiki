@@ -1,4 +1,4 @@
-* [Home](https://github.com/mcneel/Rhino.Inside-Workshop/wiki)
+* [Home](https://github.com/mcneel/Rhino.Inside-Workshop/wiki/Rhino.Inside-Masterclass-Documentation)
 * [Overview](https://github.com/mcneel/Rhino.Inside-Workshop/wiki/Overview)
 * [Anatomy of a Rhino.Inside Application](https://github.com/mcneel/Rhino.Inside-Workshop/wiki/Anatomy-of-a-Rhino.Inside-Enabled-Project)
 * [Setup](https://github.com/mcneel/Rhino.Inside-Workshop/wiki/Setup)
