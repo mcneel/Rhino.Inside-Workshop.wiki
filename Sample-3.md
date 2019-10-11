@@ -62,6 +62,10 @@ By default, there is no external program associated with the project. When debug
 
 ![image](https://user-images.githubusercontent.com/1014562/66649283-0fd85f80-ec2e-11e9-8e4c-31336086f700.png)
 
+  ##### 4.4 Start debugging from Visual Studio.
+If all goes well, we should see the Unreal Engine Editor open, as well as our project. 
+  ##### 4.5 Press the `Play` button on the Unreal Engine Editor. Check the Output Log for our message related to the geometry created in Rhino.
+
 
 
 
