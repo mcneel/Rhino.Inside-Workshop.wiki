@@ -179,6 +179,31 @@ If all goes well, we should see the Unreal Engine Editor open, as well as our pr
 ![image](https://user-images.githubusercontent.com/1014562/66650608-5085a800-ec31-11e9-8008-10b5af3530a0.png)
 
 ## 5. Use this class in Unreal Engine Blueprints
-You might have noticed that the `ASample3GameMode` class is decorated with `[UClass, BlueprintType, Blueprintable]`. The `UClass` attribute is used to make this class available to Unreal Engine. The other expose this class to Unreal Engine's Blueprint system.
+You might have noticed that the `ASample3GameMode` class is decorated with `[UClass, BlueprintType, Blueprintable]`. The `UClass` attribute is used to make this class available to Unreal Engine. The other expose this class to Unreal Engine's Blueprint system. To facilitate the next steps, we should convert our class, which derives from `AGameMode` to a class that derives from `AActor`. This will allow us to easily work with this class as any other object in the Unreal Engine Editor.
+
+  ##### 5.1 In the Visual Studio Solution Explorer, rename `Sample3GameMode.cs` to `Sample3Actor.cs`.
+  ##### 5.2 Change the class name from `ASample3GameMode` to `ASample3Actor`.
+  ##### 5.3 Change the class from which `ASample3Actor` derives from to `AActor`
+  ##### 5.4 Change the static constructor name to match the class
+  ##### 5.5 Decorate the `DoSomething()` method with `[UClass, BlueprintCallable]`.
+  ##### 5.6 Start the Visual Studio Debugger.
+  ##### 5.7 Find the `Sample3Actor` class in the Unreal Engine Editor `Modes > Place` tab and drag it into the scene.
+  ##### 5.8 Select the `Sample3Actor` object from the `World Outliner`.
+  ##### 5.9 In the `Details` panel, click on `Blueprint/Add Script`. Accept the default conditions. You should now have a `Sample3Actor_Blueprint` object in the `World Outliner` and in the `Content Browser`. Unreal Engine automatically opens the Blueprint Editor for this object.
+  ##### 5.10 In the `Sample3Actor_Blueprint` Blueprint Editor, switch to the `Event Graph` tab.
+  ##### 5.11 Navigate to the `Event_BeginPlay` node. This is the same method that is called when we press play.
+![image](https://user-images.githubusercontent.com/1014562/66656003-6c8f4680-ec3d-11e9-9a36-6aeec93b9e5a.png)
+  ##### 5.12 Click and drag from the arrow icon on the lower right hand side of the node, dragging the cable away from the icon, and release click to open the `Executable Actions` panel.
+  ##### 5.13 Search for the `DoSomething()` method from our class and click on it.
+![image](https://user-images.githubusercontent.com/1014562/66656216-da3b7280-ec3d-11e9-9496-59f3b2311bf9.png)
+  ##### 5.14 Click on the `Save` and `Compile` in the Blueprint Editor to save our changes. close the Blueprint Editor.
+  ##### 5.15 Press the `Play` button and check the Output Log. You should see
+```
+USharp: Warning: Created a mesh with 92 vertices and 92 Faces.
+USharp: Warning: Hello from C# (Sample3.ASample3Actor:BeginPlay)
+USharp: Warning: Created a mesh with 92 vertices and 92 Faces.
+```
+
+Note that the `USharp: Warning: Created a mesh with 92 vertices and 92 Faces.` is printed twice. This is because we are still calling the `DoSomething()` method in the `BeginPlay()` method in our class. By adding this action after the `Event_BeginPlay` node in the Blueprint, we are effectively calling it again.
 
 
