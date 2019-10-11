@@ -1,4 +1,3 @@
-# Setup
 From this point forward we assume you've already installed all of the required software.
 
 ## Visual Studio 2017 Setup
