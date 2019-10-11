@@ -105,6 +105,61 @@ protected override void BeginPlay()
 }
 ```
 
+Here is how all of this code looks together:
+```csharp
+using UnrealEngine.Runtime;
+using UnrealEngine.Engine;
+using Rhino.Runtime.InProcess;
+
+namespace Sample3
+{
+  [UClass, BlueprintType, Blueprintable]
+  class ASample3GameMode : AGameMode
+  {
+    static RhinoCore rhinoCore;
+
+    static ASample3GameMode()
+    {
+      RhinoInside.Resolver.Initialize();
+    }
+
+    public override void Initialize(FObjectInitializer initializer)
+    {
+      base.Initialize(initializer);
+      if(rhinoCore==null)
+        rhinoCore = new Rhino.Runtime.InProcess.RhinoCore();
+    }
+
+    protected override void BeginPlay()
+    {
+      base.BeginPlay();
+
+      FMessage.Log(ELogVerbosity.Warning, "Hello from C# (" + this.GetType().ToString() + ":BeginPlay)");
+
+      DoSomething();
+
+    }
+
+    public void DoSomething()
+    {
+      try
+      {
+        var sphere = new Rhino.Geometry.Sphere(Rhino.Geometry.Point3d.Origin, 10);
+        var mesh = Rhino.Geometry.Mesh.CreateFromSphere(sphere, 10, 10);
+
+        FMessage.Log(ELogVerbosity.Warning, "Created a mesh with " + mesh.Vertices.Count.ToString() + " vertices and " + mesh.Vertices.Count.ToString() + " Faces.");
+      }
+      catch (System.Exception ex)
+      {
+        FMessage.Log(ELogVerbosity.Error, "Something went wrong with Rhino.Inside.");
+        FMessage.Log(ELogVerbosity.Error, ex.Message);
+      }
+    }
+  }
+}
+
+```
+
 ## 4. Debug the sample.
 By default, there is no external program associated with the project. When debugging, we should start the Unreal Engine Editor and open the appropriate `.uproject` file.
 
@@ -123,6 +178,7 @@ If all goes well, we should see the Unreal Engine Editor open, as well as our pr
 
 ![image](https://user-images.githubusercontent.com/1014562/66650608-5085a800-ec31-11e9-8008-10b5af3530a0.png)
 
-
+## 5. Use this class in Unreal Engine Blueprints
+You might have noticed that the `ASample3GameMode` class is decorated with 
 
 
