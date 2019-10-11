@@ -32,6 +32,17 @@ USharp handles the creation of an Unreal Engine C# project, including `.sln` and
 Please follow step 2 of the first sample: https://github.com/mcneel/Rhino.Inside-Workshop/wiki/Sample-1#2-add-the-assembly-references-to-the-project
 
 ## 3. Write code to call Rhino.
-The Blank C# Project Template makes adds a `_ProjectName_GameMode.cs` file with one class which derives from `AGameMode`.
+The Blank C# Project Template adds a `_ProjectName_GameMode.cs` file with one class which derives from `AGameMode`. This class derives (eventually) from `AActor`, which has a `BeginPlay()` method. We will add our code to call Rhino in this method.
 
 > NOTE: For more information on the API for `AGameMode`, please check the Visual Studio Object Browser or the Unreal Engine C++ API Reference: https://docs.unrealengine.com/en-US/API/Runtime/Engine/GameFramework/AGameMode/index.html
+
+> NOTE: All class names must be prefixed with the same first letter as the class they are derived from. For example, if you are deriving from `AGameMode`, your class name should start with an `A` resulting in `AMyGameMode`. This is imposed by USharp to maintain consistency with the Unreal Engine C++ API. 
+
+  ##### 3.1 Open the `_ProjectName_GameMode.cs` file from the Visual Studio Solution Explorer.
+  ##### 3.2 In the `A_ProjectName_GameMode` class, class, create a `static` constructor and add assembly resolving code from the Rhino.Inside library.
+```csharp
+static A_ProjectName_GameMode()
+{
+  RhinoInside.Resolver.Initialize();
+}
+```
