@@ -8,10 +8,9 @@ This being said, Unreal Engine does not meet the technical criteria for being Rh
 
 We evaluated the library and found it to have sufficient functionality to begin testing running Rhino and Grasshopper inside Unreal Engine.
 
-## 1. Setup the USharp library
-Please ensure you've setup the Usharp library according to these instructions: https://github.com/mcneel/Rhino.Inside-Workshop/wiki/Setup#unreal-engine-423-and-usharp-setup
+> NOTE: Please ensure you've setup the Usharp library according to these instructions: https://github.com/mcneel/Rhino.Inside-Workshop/wiki/Setup#unreal-engine-423-and-usharp-setup
 
-## 2. Create a new Unreal Engine C# project
+## 1. Create a new Unreal Engine C# project
 
 * Open the Unreal Engine Editor, 
 * navigate to the `New Project` tab, 
@@ -24,5 +23,7 @@ Please ensure you've setup the Usharp library according to these instructions: h
 
 USharp handles the creation of an Unreal Engine C# project, including `.sln` and `.csproj` files and an Unreal Engine `.uproject` file. The C# project can be found in the `Managed` directory.
 
-## 3. Add the assembly references to the project.
-Please follow step 2 of the first Sample: https://github.com/mcneel/Rhino.Inside-Workshop/wiki/Sample-1#2-add-the-assembly-references-to-the-project
+## 2. Add the assembly references to the project.
+Please follow step 2 of the first sample: https://github.com/mcneel/Rhino.Inside-Workshop/wiki/Sample-1#2-add-the-assembly-references-to-the-project
+
+## 3. Write code to call Rhino.
