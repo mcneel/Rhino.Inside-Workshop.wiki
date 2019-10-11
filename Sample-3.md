@@ -24,6 +24,5 @@ Please ensure you've setup the Usharp library according to these instructions: h
 
 USharp handles the creation of an Unreal Engine C# project, including `.sln` and `.csproj` files and an Unreal Engine `.uproject` file. The C# project can be found in the `Managed` directory.
 
-## 3. Add the Rhino.Inside NuGet package to the C# Project
-  ##### 3.1 Open the project solution file. This will be in the `Managed` directory created by USharp in step 2.
-  ##### 3.2 In the Visual Studio Solution Explorer, right-click on `_ProjectName_ > References` and select `Manage NuGet Packages...` to open the NuGet Packages Manager.
+## 3. Add the assembly references to the project.
+Please follow step 2 of the first Sample: https://github.com/mcneel/Rhino.Inside-Workshop/wiki/Sample-1#2-add-the-assembly-references-to-the-project
