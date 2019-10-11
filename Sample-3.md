@@ -12,6 +12,8 @@ We evaluated the library and found it to have sufficient functionality to begin 
 
 ## 1. Create a new Unreal Engine C# project
 
+USharp handles the creation of an Unreal Engine C# project, including `.sln` and `.csproj` files and an Unreal Engine `.uproject` file. The C# project can be found in the `Managed` directory.
+
 * Open the Unreal Engine Editor, 
 * navigate to the `New Project` tab, 
 * navigate to the `C#` tab, 
@@ -21,7 +23,10 @@ We evaluated the library and found it to have sufficient functionality to begin 
 
 ![image](https://user-images.githubusercontent.com/1014562/66646190-c1bf5e00-ec25-11e9-8fa4-091be20d3364.png)
 
-USharp handles the creation of an Unreal Engine C# project, including `.sln` and `.csproj` files and an Unreal Engine `.uproject` file. The C# project can be found in the `Managed` directory.
+* Once the project has been created, open the Output Log. This can be found in the Unreal Engine Editor menu in `Window > Developer Tools > Output Log`.
+* Press the `Play` button in the Unreal Engine Editor. Check the Output Log to see a message coming from USharp.
+
+![image](https://user-images.githubusercontent.com/1014562/66647793-22e93080-ec2a-11e9-9b4c-ceafd88dbf68.png)
 
 ## 2. Add the assembly references to the project.
 Please follow step 2 of the first sample: https://github.com/mcneel/Rhino.Inside-Workshop/wiki/Sample-1#2-add-the-assembly-references-to-the-project
