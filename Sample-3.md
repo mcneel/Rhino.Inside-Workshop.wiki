@@ -66,6 +66,8 @@ By default, there is no external program associated with the project. When debug
 If all goes well, we should see the Unreal Engine Editor open, as well as our project. 
   ##### 4.5 Press the `Play` button on the Unreal Engine Editor. Check the Output Log for our message related to the geometry created in Rhino.
 
+![image](https://user-images.githubusercontent.com/1014562/66650608-5085a800-ec31-11e9-8008-10b5af3530a0.png)
+
 
 
 
