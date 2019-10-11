@@ -179,6 +179,6 @@ If all goes well, we should see the Unreal Engine Editor open, as well as our pr
 ![image](https://user-images.githubusercontent.com/1014562/66650608-5085a800-ec31-11e9-8008-10b5af3530a0.png)
 
 ## 5. Use this class in Unreal Engine Blueprints
-You might have noticed that the `ASample3GameMode` class is decorated with 
+You might have noticed that the `ASample3GameMode` class is decorated with `[UClass, BlueprintType, Blueprintable]`. The `UClass` attribute is used to make this class available to Unreal Engine. The other expose this class to Unreal Engine's Blueprint system.
 
 
