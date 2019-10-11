@@ -39,10 +39,14 @@ The Blank C# Project Template adds a `_ProjectName_GameMode.cs` file with one cl
 > NOTE: All class names must be prefixed with the same first letter as the class they are derived from. For example, if you are deriving from `AGameMode`, your class name should start with an `A` resulting in `AMyGameMode`. This is imposed by USharp to maintain consistency with the Unreal Engine C++ API. 
 
   ##### 3.1 Open the `_ProjectName_GameMode.cs` file from the Visual Studio Solution Explorer.
-  ##### 3.2 In the `A_ProjectName_GameMode` class, class, create a `static` constructor and add assembly resolving code from the Rhino.Inside library.
+  ##### 3.2 In the `A_ProjectName_GameMode` class, create a `static` constructor and add assembly resolving code from the Rhino.Inside library.
+
 ```csharp
 static A_ProjectName_GameMode()
 {
   RhinoInside.Resolver.Initialize();
 }
 ```
+
+  ##### 3.3 In the `BeginPlay()` method, create a new `RhinoCore` object and run some RhinoCommon code.
+
