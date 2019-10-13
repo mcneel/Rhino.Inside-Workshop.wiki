@@ -99,11 +99,11 @@ namespace Sample1
 ```
 
 ## 4. Debug the sample. 
-Press the `Start` button in Visual Studio.
+Press the `Start` button in Visual Studio. You should see a console appear and print some text related to the geometry created.
 
 ![image](https://user-images.githubusercontent.com/1014562/66477712-fce05680-ea98-11e9-9e35-9e7a6a96a557.png)
 
-You should see a console appear and print some text related to the geometry created.
+
 
 ## 5. Extending the sample: Headless vs UI
 So far this example has shown you how to run Rhino without a UI, or "headless" (though we really don't like to think about headless rhinos). 
