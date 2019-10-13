@@ -7,7 +7,7 @@ In this sample, we create a .NET Framework Console Application which demonstrate
 
 ![image](https://user-images.githubusercontent.com/1014562/66470778-8f2d2e00-ea8a-11e9-8b92-ca4db2bdba85.png)
 
-  ##### 1.2 In the Solution Explorer, Right-click on the project and select `Properties`. Select `Build` from the left hand side. Uncheck `Prefer 32-bit`. 
+  ##### 1.2 In the Solution Explorer, Right-click on the project and select `Properties`. Select `Build` from the left hand side. *Uncheck* `Prefer 32-bit`. 
 
 ![image](https://user-images.githubusercontent.com/1014562/66477331-28167600-ea98-11e9-8f40-179bc91ffc6a.png)
 
