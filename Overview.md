@@ -39,6 +39,6 @@ In some very special cases, we're trying this with host applications which only 
 
 ## Masterclass Samples
 1. [Sample-1](https://github.com/mcneel/Rhino.Inside-Workshop/wiki/Sample-1): Getting Started with Rhino.Inside. This sample covers how to integrate all of the necessary code in to get Rhino.Inside working in a Console application.
-2. Sample-2: This sample shows the basic use of the RhinoWindows.dll, which includes a custom control for embedding a Rhino viewport into a WinForm or Eto application.
-3. Sample-3: Rhino.Inside Unreal Engine - Part 1. This sample covers how to get Rhino.Inside Unreal Engine and do some very basic operations. We will also look at how to expose C# functions to Unreal Engine Blueprints.
-4. Sample-4: Rhino.Inside Unreal Engine - Part 2. This sample covers how to get Rhino.Inside Unreal Engine and interact with the Grasshopper UI. 
+2. [Sample-2](https://github.com/mcneel/Rhino.Inside-Workshop/wiki/Sample-2): This sample shows the basic use of the RhinoWindows.dll, which includes a custom control for embedding a Rhino viewport into a WinForm or Eto application.
+3. [Sample-3](https://github.com/mcneel/Rhino.Inside-Workshop/wiki/Sample-3): Rhino.Inside Unreal Engine - Part 1. This sample covers how to get Rhino.Inside Unreal Engine and do some very basic operations. We will also look at how to expose C# functions to Unreal Engine Blueprints.
+4. [Sample-4](https://github.com/mcneel/Rhino.Inside-Workshop/wiki/Sample-4): Rhino.Inside Unreal Engine - Part 2. This sample covers how to get Rhino.Inside Unreal Engine and interact with the Grasshopper UI. 
