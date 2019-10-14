@@ -33,30 +33,51 @@ USharp handles the creation of an Unreal Engine C# project, including `.sln` and
 Please follow step 2 of the first sample: https://github.com/mcneel/Rhino.Inside-Workshop/wiki/Sample-1#2-add-the-assembly-references-to-the-project
 
 ## 3. Write code to call Rhino.
-The Blank C# Project Template adds a `Sample3GameMode.cs` file with one class which derives from `AGameMode`. This class derives (eventually) from `AActor`, which has a `BeginPlay()` method. We will add our code to call Rhino in this method.
+The Blank C# Project Template adds a `Sample3GameMode.cs` file with one class which derives from `AGameMode`. This class derives (eventually) from `AActor`, which has a `BeginPlay()` method. Instead of using this class, we will make a new class that derives directly from `AActor`. We will add our code to call Rhino in this method.
 
 > NOTE: For more information on the API for `AGameMode`, please check the Visual Studio Object Browser or the Unreal Engine C++ API Reference: https://docs.unrealengine.com/en-US/API/Runtime/Engine/GameFramework/AGameMode/index.html
 
 > NOTE: All class names must be prefixed with the same first letter as the class they are derived from. For example, if you are deriving from `AGameMode`, your class name should start with an `A` resulting in `AMyGameMode`. This is imposed by USharp to maintain consistency with the Unreal Engine C++ API. 
 
-  ##### 3.1 Open the `Sample3GameMode.cs` file from the Visual Studio Solution Explorer.
-  ##### 3.2 In the `ASample3GameMode` class, create a `static` constructor and add assembly resolving code from the Rhino.Inside library.
+  ##### 3.1 In the Visual Studio Solution Explorer, right click on the project and add a new class. Name this file `Sample3Actor.cs` and click `Add`.
+
+  ![image](https://user-images.githubusercontent.com/1014562/66743835-1c052c80-ee7b-11e9-8a4a-ded01b32372b.png)
+
+  ##### 3.2 Rename the class `Sample3Actor` to `ASample3Actor` and inherit from the `AActor` class.
+
+  ##### 3.3 Decorate the class with `[UClass, BlueprintType, Blueprintable]`. You class code should look like this:
+```csharp
+[UClass, BlueprintType, Blueprintable]
+class ASample3Actor : AActor
+{
+}
+```
+  ##### 3.4 In the `ASample3Actor` class, create a `static` constructor and add assembly resolving code from the Rhino.Inside library.
 
 ```csharp
-static ASample3GameMode()
+static ASample3Actor()
 {
   RhinoInside.Resolver.Initialize();
 }
 ```
-  ##### 3.3 Create a `static` variable to hold the `RhinoCore` object.
+  ##### 3.5 Create a `static` variable to hold the `RhinoCore` object.
 ```csharp
 // ...
-class ASample3GameMode : AGameMode
+class ASample3Actor : AActor
 {
   static RhinoCore rhinoCore;
 // ...
 ```
-  ##### 3.4 Create a new `RhinoCore` object in the `BeginPlay` method and add logic to check if Rhino is already loaded.
+
+##### 3.6 Override the `BeginPlay()` method.
+```csharp
+    protected override void BeginPlay()
+    {
+      base.BeginPlay();
+    }
+```
+
+  ##### 3.7 Create a new `RhinoCore` object in the `BeginPlay` method and add logic to check if Rhino is already loaded.
 ```csharp
 public override void BeginPlay()
 {
@@ -65,22 +86,14 @@ public override void BeginPlay()
     rhinoCore = new Rhino.Runtime.InProcess.RhinoCore();
 }
 ```
-  ##### 3.5 Create a public method to do something with RhinoCommon.
+  ##### 3.8 Create a public method to do something with RhinoCommon.
 ```csharp
 public void DoSomething()
 {
-  try
-  {
-    var sphere = new Rhino.Geometry.Sphere(Rhino.Geometry.Point3d.Origin, 10);
-    var mesh = Rhino.Geometry.Mesh.CreateFromSphere(sphere, 10, 10);
+  var sphere = new Rhino.Geometry.Sphere(Rhino.Geometry.Point3d.Origin, 10);
+  var mesh = Rhino.Geometry.Mesh.CreateFromSphere(sphere, 10, 10);
 
-    FMessage.Log(ELogVerbosity.Warning, "Created a mesh with " + mesh.Vertices.Count.ToString() + " vertices and " + mesh.Vertices.Count.ToString() + " Faces.");
-  }
-  catch (System.Exception ex)
-  {
-    FMessage.Log(ELogVerbosity.Error, "Something went wrong with Rhino.Inside.");
-    FMessage.Log(ELogVerbosity.Error, ex.Message);
-  }
+  FMessage.Log(ELogVerbosity.Warning, "Created a mesh with " + mesh.Vertices.Count.ToString() + " vertices and " + mesh.Vertices.Count.ToString() + " Faces.");
 }
 ```
   ##### 3.6 In the `BeginPlay()` method, add the `DoSomething()` method.
@@ -91,8 +104,6 @@ protected override void BeginPlay()
 
   if(rhinoCore==null)
     rhinoCore = new Rhino.Runtime.InProcess.RhinoCore();
-
-  FMessage.Log(ELogVerbosity.Warning, "Hello from C# (" + this.GetType().ToString() + ":BeginPlay)");
 
   DoSomething();
 
@@ -108,11 +119,11 @@ using Rhino.Runtime.InProcess;
 namespace Sample3
 {
   [UClass, BlueprintType, Blueprintable]
-  class ASample3GameMode : AGameMode
+  class ASample3Actor : AActor
   {
     static RhinoCore rhinoCore;
 
-    static ASample3GameMode()
+    static ASample3Actor()
     {
       RhinoInside.Resolver.Initialize();
     }
@@ -132,18 +143,10 @@ namespace Sample3
 
     public void DoSomething()
     {
-      try
-      {
-        var sphere = new Rhino.Geometry.Sphere(Rhino.Geometry.Point3d.Origin, 10);
-        var mesh = Rhino.Geometry.Mesh.CreateFromSphere(sphere, 10, 10);
+      var sphere = new Rhino.Geometry.Sphere(Rhino.Geometry.Point3d.Origin, 10);
+      var mesh = Rhino.Geometry.Mesh.CreateFromSphere(sphere, 10, 10);
 
-        FMessage.Log(ELogVerbosity.Warning, "Created a mesh with " + mesh.Vertices.Count.ToString() + " vertices and " + mesh.Vertices.Count.ToString() + " Faces.");
-      }
-      catch (System.Exception ex)
-      {
-        FMessage.Log(ELogVerbosity.Error, "Something went wrong with Rhino.Inside.");
-        FMessage.Log(ELogVerbosity.Error, ex.Message);
-      }
+      FMessage.Log(ELogVerbosity.Warning, "Created a mesh with " + mesh.Vertices.Count.ToString() + " vertices and " + mesh.Vertices.Count.ToString() + " Faces.");
     }
   }
 }
@@ -164,39 +167,118 @@ By default, there is no external program associated with the project. When debug
 
   ##### 4.4 Start debugging from Visual Studio.
 If all goes well, we should see the Unreal Engine Editor open, as well as our project. 
-  ##### 4.5 Press the `Play` button on the Unreal Engine Editor. Check the Output Log for our message related to the geometry created in Rhino.
+##### 4.5 Search for the `Sample3Actor` object in the `Modes > Place` tab of the Unreal Editor. Once found, drag it onto the scene.
+  ##### 4.6 Press the `Play` button on the Unreal Engine Editor. Check the Output Log for our message related to the geometry created in Rhino.
 
 ![image](https://user-images.githubusercontent.com/1014562/66650608-5085a800-ec31-11e9-8008-10b5af3530a0.png)
 
 ## 5. Use this class in Unreal Engine Blueprints
-You might have noticed that the `ASample3GameMode` class is decorated with `[UClass, BlueprintType, Blueprintable]`. The `UClass` attribute is used to make this class available to Unreal Engine. The other expose this class to Unreal Engine's Blueprint system. To facilitate the next steps, we should convert our class, which derives from `AGameMode` to a class that derives from `AActor`. This will allow us to easily work with this class as any other object in the Unreal Engine Editor.
+To make this class more functional for the Blueprint System, we should break up the code into more granular blocks. We will create a few methods and plce some of our existing code in these methods. We will then decorate these methods with `[UFunction, BlueprintCallable]` to make these available to Unreal and the Blueprint System.
 
-  ##### 5.1 In the Visual Studio Solution Explorer, rename `Sample3GameMode.cs` to `Sample3Actor.cs`.
-  ##### 5.2 Change the class name from `ASample3GameMode` to `ASample3Actor`.
-  ##### 5.3 Change the class from which `ASample3Actor` derives from to `AActor`
-  ##### 5.4 Change the static constructor name to match the class
-  ##### 5.5 Decorate the `DoSomething()` method with `[UClass, BlueprintCallable]`.
-  ##### 5.6 Start the Visual Studio Debugger.
-  ##### 5.7 Find the `Sample3Actor` class in the Unreal Engine Editor `Modes > Place` tab and drag it into the scene.
-  ##### 5.8 Select the `Sample3Actor` object from the `World Outliner`.
-  ##### 5.9 In the `Details` panel, click on `Blueprint/Add Script`. Accept the default conditions. You should now have a `Sample3Actor_Blueprint` object in the `World Outliner` and in the `Content Browser`. Unreal Engine automatically opens the Blueprint Editor for this object.
-  ##### 5.10 In the `Sample3Actor_Blueprint` Blueprint Editor, switch to the `Event Graph` tab.
-  ##### 5.11 Navigate to the `Event_BeginPlay` node. This is the same method that is called when we press play.
+##### 5.1 Create a `LaunchRhino()` method, decorate it with `[UFunction, BlueprintCallable]`, and add the code to launch Rhino which was in the `BeginPlay()` method.
+```csharp
+protected override void BeginPlay()
+{
+  base.BeginPlay();
+}
+
+[UFunction, BlueprintCallable]
+public void LaunchRhino()
+{
+  if (rhinoCore == null)
+    rhinoCore = new RhinoCore(new string[] { "/NOSPLASH" }, WindowStyle.Hidden);
+}
+``` 
+##### 5.2 Decorate the `DoSomething()` method with `[UFunction, BlueprintCallable]`.
+
+##### 5.3 Start debugging
+
+  ##### 5.4 Find the `Sample3Actor` class in the Unreal Engine Editor `Modes > Place` tab and drag it into the scene.
+  ##### 5.5 Select the `Sample3Actor` object from the `World Outliner`.
+  ##### 5.6 In the `Details` panel, click on `Blueprint/Add Script`. Accept the default conditions. You should now have a `Sample3Actor_Blueprint` object in the `World Outliner` and in the `Content Browser`. Unreal Engine automatically opens the Blueprint Editor for this object.
+  ##### 5.7 In the `Sample3Actor_Blueprint` Blueprint Editor, switch to the `Event Graph` tab.
+  ##### 5.8 Navigate to the `Event_BeginPlay` node. This is the same method that is called when we press play.
 ![image](https://user-images.githubusercontent.com/1014562/66656003-6c8f4680-ec3d-11e9-9a36-6aeec93b9e5a.png)
-  ##### 5.12 Click and drag from the arrow icon on the lower right hand side of the node, dragging the cable away from the icon, and release click to open the `Executable Actions` panel.
-  ##### 5.13 Search for the `DoSomething()` method from our class and click on it.
+  ##### 5.9 Click and drag from the arrow icon on the lower right hand side of the node, dragging the cable away from the icon, and release click to open the `Executable Actions` panel.
+  ##### 5.10 Search for the `DoSomething()` method from our class and click on it.
 ![image](https://user-images.githubusercontent.com/1014562/66656216-da3b7280-ec3d-11e9-9496-59f3b2311bf9.png)
-  ##### 5.14 Click on the `Save` and `Compile` in the Blueprint Editor to save our changes. close the Blueprint Editor.
-  ##### 5.15 Press the `Play` button and check the Output Log. You should see
+  ##### 5.11 Click on the `Save` and `Compile` in the Blueprint Editor to save our changes. close the Blueprint Editor.
+  ##### 5.12 Press the `Play` button and check the Output Log. You should see
 ```
 USharp: Warning: Created a mesh with 92 vertices and 92 Faces.
-USharp: Warning: Hello from C# (Sample3.ASample3Actor:BeginPlay)
-USharp: Warning: Created a mesh with 92 vertices and 92 Faces.
 ```
-
-Note that the `USharp: Warning: Created a mesh with 92 vertices and 92 Faces.` is printed twice. This is because we are still calling the `DoSomething()` method in the `BeginPlay()` method in our class. By adding this action after the `Event_BeginPlay` node in the Blueprint, we are effectively calling it again.
-
 ## 6. Pass Geometry from Rhino to Unreal Engine
 Until now, we've only been doing simple operations in Rhino. Now that you know how to expose methods to the Unreal Engine Blueprint System, you can add any method you like to the `Sample3Actor` class and it will show up in the Blueprint Editor. Let's make some methods that pass some geometry data.
 
+##### 6.1 Add two lists to store the mesh vertex and face data.
+```csharp
+[UClass, BlueprintType, Blueprintable]
+class ASample3Actor : AActor
+{
+  static RhinoCore rhinoCore;
+
+  [UProperty, EditAnywhere, BlueprintReadWrite]
+  public IList<FVector> VertList => null;
+
+  [UProperty, EditAnywhere, BlueprintReadWrite]
+  public IList<int> FaceIDList => null;
+
+  // ...
+```
+
+> NOTE: You can read more about how to expose types to Unreal Engine via USharp here: https://github.com/pixeltris/USharp/wiki/Exposing-types-to-UE4#collections-limitations-ilist-iset-idictionary
+
+##### 6.2 In the `DoSomething()` method, add code to fill the `VertList` and `FaceIDList` with data.
+
+```csharp
+[UFunction, BlueprintCallable]
+public void DoSomething()
+{
+  var sphere = new Rhino.Geometry.Sphere(Rhino.Geometry.Point3d.Origin, 10);
+  var mesh = Rhino.Geometry.Mesh.CreateFromSphere(sphere, 10, 10);
+  mesh.Faces.ConvertQuadsToTriangles();
+  mesh.Flip(true, true, true);
+
+  VertList.Clear();
+  foreach (var vert in mesh.Vertices)
+    VertList.Add(new FVector(vert.X, vert.Y, vert.Z));
+
+  FaceIDList.Clear();
+  foreach (var face in mesh.Faces)
+  {
+    FaceIDList.Add(face.A);
+    FaceIDList.Add(face.B);
+    FaceIDList.Add(face.C);
+  }
+
+  FMessage.Log(ELogVerbosity.Warning, "Created a mesh with " + mesh.Vertices.Count.ToString() + " vertices and " + mesh.Vertices.Count.ToString() + " Faces.");
+}
+```
+
+> NOTE: In order for the mesh to be displayed and oriented correctly, we must convert quad faces to triangles and flip the mesh.
+
+##### 6.3 Create methods to retrieve the `VertList` and `FaceIDList` data. These methods should be decorated with `[UFunction, BlueprintCallable]`.
+```csharp
+[UFunction, BlueprintCallable]
+public IList<FVector> GetVertices()
+{
+  if (VertList != null)
+    return VertList;
+  return null;
+}
+
+[UFunction, BlueprintCallable]
+public IList<int> GetFaceIds()
+{
+  if (FaceIDList != null)
+    return FaceIDList;
+  return null;
+}
+```
+
+##### 6.4 Update the Blueprint to include this functionality.
+
+![image](https://user-images.githubusercontent.com/1014562/66745315-e9f5c980-ee7e-11e9-9528-64f38a888ad6.png)
+
+##### 6.5 Save and compile the modified blueprint. Close the Blueprint editor, and press `Play`. You should see s large sphere in the scene.
 
