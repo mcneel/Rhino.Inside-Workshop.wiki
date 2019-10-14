@@ -56,25 +56,16 @@ class ASample3GameMode : AGameMode
   static RhinoCore rhinoCore;
 // ...
 ```
-  ##### 3.4 Override the inherited `Initialize()` public method. If you begin typing `public override ` you should see all of the inherited methods. Select `Initialize(FObjectInitializer initializer)`.
-> NOTE: the Unreal Engine Editor only calls the `Initialize(FObjectInitializer initializer)` overload. It will get called twice, once when the Editor loads, and again when the `Play` button is pressed.
+  ##### 3.4 Create a new `RhinoCore` object in the `BeginPlay` method and add logic to check if Rhino is already loaded.
 ```csharp
-public override void Initialize(FObjectInitializer initializer)
+public override void BeginPlay()
 {
-  base.Initialize(initializer);
-}
-```
-
-  ##### 3.5 Create a new `RhinoCore` object in the `Initialize` method and add logic to check if Rhino is already loaded.
-```csharp
-public override void Initialize(FObjectInitializer initializer)
-{
-  base.Initialize(initializer);
+  base.BeginPlay();
   if(rhinoCore==null)
     rhinoCore = new Rhino.Runtime.InProcess.RhinoCore();
 }
 ```
-  ##### 3.6 Create a public method to do something with RhinoCommon.
+  ##### 3.5 Create a public method to do something with RhinoCommon.
 ```csharp
 public void DoSomething()
 {
@@ -92,11 +83,14 @@ public void DoSomething()
   }
 }
 ```
-  ##### 3.7 In the `BeginPlay()` method, add the `DoSomething()` method.
+  ##### 3.6 In the `BeginPlay()` method, add the `DoSomething()` method.
 ```csharp
 protected override void BeginPlay()
 {
   base.BeginPlay();
+
+  if(rhinoCore==null)
+    rhinoCore = new Rhino.Runtime.InProcess.RhinoCore();
 
   FMessage.Log(ELogVerbosity.Warning, "Hello from C# (" + this.GetType().ToString() + ":BeginPlay)");
 
@@ -123,16 +117,12 @@ namespace Sample3
       RhinoInside.Resolver.Initialize();
     }
 
-    public override void Initialize(FObjectInitializer initializer)
-    {
-      base.Initialize(initializer);
-      if(rhinoCore==null)
-        rhinoCore = new Rhino.Runtime.InProcess.RhinoCore();
-    }
-
     protected override void BeginPlay()
     {
       base.BeginPlay();
+
+      if(rhinoCore==null)
+        rhinoCore = new Rhino.Runtime.InProcess.RhinoCore();
 
       FMessage.Log(ELogVerbosity.Warning, "Hello from C# (" + this.GetType().ToString() + ":BeginPlay)");
 

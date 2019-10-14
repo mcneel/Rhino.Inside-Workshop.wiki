@@ -1,5 +1,5 @@
 # Rhino.Inside Sample-4: Rhino.Inside.UE Part 2
-This exampple builds upon [Sample-3]() and adds a connection to Grasshopper.
+This example builds upon [Sample-3]() and adds a connection to Grasshopper.
 
 ## 1. Create a new Unreal Engine C# project
 Please follow step 1 of [Sample-3](). For the purpose of this sample, our Unreal project is called `Sample4`.
@@ -17,50 +17,43 @@ For this sample, we will create a class that derives from `AActor`. We will even
 
 ##### 3.3 Add a `static` constructor to the class and add assembly resoliving code from the Rhino.Inside NuGet package.
 ```csharp
-static ASample3Actor()
+static ASample4Actor()
 {
   RhinoInside.Resolver.Initialize();
 }
 ```
-##### 3.4 Add a variable to the class for storing the RhinoCore object.
+##### 3.4 Add a static variable to the class for storing the RhinoCore object.
 ```csharp
 [UClass, BlueprintType, Blueprintable]
 class ASample4Actor : AActor
 {
-  RhinoCore rhinoCore;
+  static Rhino.Runtime.InProcess.RhinoCore rhinoCore;
 // ...
 
 ```
-##### 3.5 Override the inherited Initialize() public method. If you begin typing public override you should see all of the inherited methods. Select Initialize(FObjectInitializer initializer).
-> NOTE: the Unreal Engine Editor only calls the `Initialize(FObjectInitializer initializer)` overload. It will get called twice, once when the Editor loads, and again when the `Play button is pressed.
+##### 3.5 Create a new RhinoCore object in the `BeginPlay()` method and add logic to check if Rhino is already loaded.
 ```csharp
-public override void Initialize(FObjectInitializer initializer)
+public override void BeginPlay()
 {
-  base.Initialize(initializer);
-}
-```
-##### 3.6 Create a new RhinoCore object in the Initialize method and add logic to check if Rhino is already loaded.
-```csharp
-public override void Initialize(FObjectInitializer initializer)
-{
-  base.Initialize(initializer);
+  base.BeginPlay();
+
   if(rhinoCore==null)
     rhinoCore = new Rhino.Runtime.InProcess.RhinoCore();
 }
 ```
 
-##### 3.7 Create a variable to store the Grasshopper plugin GUID. We will use this to launch Grasshopper.
+##### 3.6 Create a variable to store the Grasshopper plugin GUID. We will use this to launch Grasshopper.
 
 ```csharp
 [UClass, BlueprintType, Blueprintable]
 class ASample4Actor : AActor
 {
-  RhinoCore rhinoCore;
+  static Rhino.Runtime.InProcess.RhinoCore rhinoCore;
   static readonly Guid GrasshopperGuid = new Guid(0xB45A29B1, 0x4343, 0x4035, 0x98, 0x9E, 0x04, 0x4E, 0x85, 0x80, 0xD9, 0xCF);
 // ...
 ```
 
-##### 3.8 Create a method to launch Grasshopper. We will decorate this method so we can call it from the Blueprint Editor.
+##### 3.7 Create a method to launch Grasshopper. We will decorate this method so we can call it from the Blueprint Editor.
 
 We first check if we can load the Grasshopper plugin, then we subscribe to the `CanvasCreated` event, and finally, we launch the Grasshopper interface with `RunScript`.
 
@@ -81,26 +74,26 @@ public static void LaunchGrasshopper()
 
 ## 4. Debug the sample and create a Blueprint from the `ASample4Actor` object.
 
-## 5. 
+## 5. Handle Grasshopper events.
 
-##### 3.9 Create a method to handle the `CanvasCreated` event. In this method, we'll subscribe to the `DocumentChanged` event.
+##### 5.1 Create a method to handle the `CanvasCreated` event. In this method, we'll subscribe to the `DocumentChanged` event.
 ```csharp
 private void Instances_CanvasCreated(GH_Canvas canvas)
 {
   Grasshopper.Instances.ActiveCanvas.DocumentChanged += ActiveCanvas_DocumentChanged;
 }
 ```
-##### 3.10 Create a variable to store the current Grasshopper Definition object.
+##### 5.2 Create a variable to store the current Grasshopper Definition object.
 ```csharp
 [UClass, BlueprintType, Blueprintable]
 class ASample4Actor : AActor
 {
-  Rhino.Runtime.InProcess.RhinoCore rhinoCore;
+  static Rhino.Runtime.InProcess.RhinoCore rhinoCore;
   static readonly Guid GrasshopperGuid = new Guid(0xB45A29B1, 0x4343, 0x4035, 0x98, 0x9E, 0x04, 0x4E, 0x85, 0x80, 0xD9, 0xCF);
   GH_Document definition;
 // ...
 ```
-##### 3.11 Create a method to handle the `DocumentChanged` event. In this event, we'll subscribe to the `SolutionEnd` event of the active definition.
+##### 5.3 Create a method to handle the `DocumentChanged` event. In this event, we'll subscribe to the `SolutionEnd` event of the active definition.
 ```csharp
 private void ActiveCanvas_DocumentChanged(GH_Canvas sender, GH_CanvasDocumentChangedEventArgs e)
 {
@@ -108,9 +101,7 @@ private void ActiveCanvas_DocumentChanged(GH_Canvas sender, GH_CanvasDocumentCha
   definition.SolutionEnd += Definition_SolutionEnd;
 }
 ```
-
-
-##### 3.12 Create a method to handle the `SolutionEnd` event.
+##### 5.4 Create a method to handle the `SolutionEnd` event.
 ```csharp
 private void Definition_SolutionEnd(object sender, GH_SolutionEventArgs e)
 {
