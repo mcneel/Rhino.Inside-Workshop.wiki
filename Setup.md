@@ -15,7 +15,7 @@ The [USharp setup](https://github.com/pixeltris/USharp/wiki/Plugin-Setup) goes t
 
 > NOTE: This assumes you've already installed Unreal Engine 4.23 
 
-1. Download this zip: https://drive.google.com/file/d/1nB37JJfVslURkR6WmX3WFf_WjnfBMGlK/view?usp=sharing
+1. Download this zip: [USharp](https://drive.google.com/file/d/1nB37JJfVslURkR6WmX3WFf_WjnfBMGlK/view?usp=sharing)
 2. Unzip the contents to the `C:\Program Files\Epic Games\UE_4.23\Engine\Plugins` directory. The contents should unzip into a directory named `USharp`.
 3. Open the Unreal Engine Editor. When prompted to create a new project, you should now have four project types: C++, Blueprint, Unreal Studio, and C#.
 
