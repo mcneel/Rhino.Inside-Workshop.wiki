@@ -85,18 +85,28 @@ public override void BeginPlay()
   if(rhinoCore==null)
     rhinoCore = new Rhino.Runtime.InProcess.RhinoCore();
 }
+
+##### 3.8 Create a static mesh to hold our mesh data from Rhino.
+```csharp
+// ...
+class ASample3Actor : AActor
+{
+  static RhinoCore rhinoCore;
+  static Rhino.Geometry.Mesh mesh;
+// ...
 ```
-  ##### 3.8 Create a public method to do something with RhinoCommon.
+
+  ##### 3.9 Create a public method to do something with RhinoCommon.
 ```csharp
 public void DoSomething()
 {
   var sphere = new Rhino.Geometry.Sphere(Rhino.Geometry.Point3d.Origin, 10);
-  var mesh = Rhino.Geometry.Mesh.CreateFromSphere(sphere, 10, 10);
+  mesh = Rhino.Geometry.Mesh.CreateFromSphere(sphere, 10, 10);
 
   FMessage.Log(ELogVerbosity.Warning, "Created a mesh with " + mesh.Vertices.Count.ToString() + " vertices and " + mesh.Vertices.Count.ToString() + " Faces.");
 }
 ```
-  ##### 3.6 In the `BeginPlay()` method, add the `DoSomething()` method.
+  ##### 3.10 In the `BeginPlay()` method, add the `DoSomething()` method.
 ```csharp
 protected override void BeginPlay()
 {
@@ -122,6 +132,7 @@ namespace Sample3
   class ASample3Actor : AActor
   {
     static RhinoCore rhinoCore;
+    static Rhino.Geometry.Mesh mesh;
 
     static ASample3Actor()
     {
@@ -144,7 +155,7 @@ namespace Sample3
     public void DoSomething()
     {
       var sphere = new Rhino.Geometry.Sphere(Rhino.Geometry.Point3d.Origin, 10);
-      var mesh = Rhino.Geometry.Mesh.CreateFromSphere(sphere, 10, 10);
+      mesh = Rhino.Geometry.Mesh.CreateFromSphere(sphere, 10, 10);
 
       FMessage.Log(ELogVerbosity.Warning, "Created a mesh with " + mesh.Vertices.Count.ToString() + " vertices and " + mesh.Vertices.Count.ToString() + " Faces.");
     }
@@ -200,8 +211,9 @@ public void LaunchRhino()
   ##### 5.8 Navigate to the `Event_BeginPlay` node. This is the same method that is called when we press play.
 ![image](https://user-images.githubusercontent.com/1014562/66656003-6c8f4680-ec3d-11e9-9a36-6aeec93b9e5a.png)
   ##### 5.9 Click and drag from the arrow icon on the lower right hand side of the node, dragging the cable away from the icon, and release click to open the `Executable Actions` panel.
-  ##### 5.10 Search for the `DoSomething()` method from our class and click on it.
-![image](https://user-images.githubusercontent.com/1014562/66656216-da3b7280-ec3d-11e9-9496-59f3b2311bf9.png)
+  ##### 5.10 Search for the `LaunchRhino()` method from our class and click on it.
+  ##### 5.12 Drag out the `Exec` output from the `LaunchRhino` node and search for `DoSomething` and select it.
+![image](https://user-images.githubusercontent.com/1014562/66979656-a1245780-f0ae-11e9-8f89-25a52309cf98.png)
   ##### 5.11 Click on the `Save` and `Compile` in the Blueprint Editor to save our changes. close the Blueprint Editor.
   ##### 5.12 Press the `Play` button and check the Output Log. You should see
 ```
@@ -211,20 +223,6 @@ USharp: Warning: Created a mesh with 92 vertices and 92 Faces.
 Until now, we've only been doing simple operations in Rhino. Now that you know how to expose methods to the Unreal Engine Blueprint System, you can add any method you like to the `Sample3Actor` class and it will show up in the Blueprint Editor. Let's make some methods that pass some geometry data.
 
 ##### 6.1 Add two lists to store the mesh vertex and face data.
-```csharp
-[UClass, BlueprintType, Blueprintable]
-class ASample3Actor : AActor
-{
-  static RhinoCore rhinoCore;
-
-  [UProperty, EditAnywhere, BlueprintReadWrite]
-  public IList<FVector> VertList => null;
-
-  [UProperty, EditAnywhere, BlueprintReadWrite]
-  public IList<int> FaceIDList => null;
-
-  // ...
-```
 
 > NOTE: You can read more about how to expose types to Unreal Engine via USharp here: https://github.com/pixeltris/USharp/wiki/Exposing-types-to-UE4#collections-limitations-ilist-iset-idictionary
 
@@ -235,21 +233,9 @@ class ASample3Actor : AActor
 public void DoSomething()
 {
   var sphere = new Rhino.Geometry.Sphere(Rhino.Geometry.Point3d.Origin, 10);
-  var mesh = Rhino.Geometry.Mesh.CreateFromSphere(sphere, 10, 10);
+  mesh = Rhino.Geometry.Mesh.CreateFromSphere(sphere, 10, 10);
   mesh.Faces.ConvertQuadsToTriangles();
   mesh.Flip(true, true, true);
-
-  VertList.Clear();
-  foreach (var vert in mesh.Vertices)
-    VertList.Add(new FVector(vert.X, vert.Y, vert.Z));
-
-  FaceIDList.Clear();
-  foreach (var face in mesh.Faces)
-  {
-    FaceIDList.Add(face.A);
-    FaceIDList.Add(face.B);
-    FaceIDList.Add(face.C);
-  }
 
   FMessage.Log(ELogVerbosity.Warning, "Created a mesh with " + mesh.Vertices.Count.ToString() + " vertices and " + mesh.Vertices.Count.ToString() + " Faces.");
 }
@@ -257,22 +243,29 @@ public void DoSomething()
 
 > NOTE: In order for the mesh to be displayed and oriented correctly, we must convert quad faces to triangles and flip the mesh.
 
-##### 6.3 Create methods to retrieve the `VertList` and `FaceIDList` data. These methods should be decorated with `[UFunction, BlueprintCallable]`.
+##### 6.3 Create methods to retrieve the mesh vertex and face data. These methods should be decorated with `[UFunction, BlueprintCallable]`.
 ```csharp
 [UFunction, BlueprintCallable]
-public IList<FVector> GetVertices()
+public List<FVector> GetVertices()
 {
-  if (VertList != null)
-    return VertList;
-  return null;
+  var list = new List<FVector>();
+  foreach (var vert in mesh.Vertices)
+    VertList.Add(new FVector(vert.X, vert.Y, vert.Z));
+
+    return list;
 }
 
 [UFunction, BlueprintCallable]
 public IList<int> GetFaceIds()
 {
-  if (FaceIDList != null)
-    return FaceIDList;
-  return null;
+  var list = new List<int>();
+  foreach (var face in mesh.Faces)
+  {
+    list.Add(face.A);
+    list.Add(face.B);
+    list.Add(face.C);
+  }
+  return list;
 }
 ```
 
