@@ -234,4 +234,4 @@ public List<int> GetFaceIds()
 ![image](https://user-images.githubusercontent.com/1014562/66980927-9075e080-f0b2-11e9-9fed-737fde6b912d.png)
 
 ##### 6.5 Save and compile the blueprint. Press `Play` to start the game.
-
+![Rhino Inside UE_Trim](https://user-images.githubusercontent.com/1014562/67323123-52dde100-f512-11e9-89f8-e76f884612d6.gif)
