@@ -223,11 +223,7 @@ USharp: Warning: Created a mesh with 92 vertices and 92 Faces.
 ## 6. Pass Geometry from Rhino to Unreal Engine
 Until now, we've only been doing simple operations in Rhino. Now that you know how to expose methods to the Unreal Engine Blueprint System, you can add any method you like to the `Sample3Actor` class and it will show up in the Blueprint Editor. Let's make some methods that pass some geometry data.
 
-##### 6.1 Add two lists to store the mesh vertex and face data.
-
-> NOTE: You can read more about how to expose types to Unreal Engine via USharp here: https://github.com/pixeltris/USharp/wiki/Exposing-types-to-UE4#collections-limitations-ilist-iset-idictionary
-
-##### 6.2 In the `DoSomething()` method, add code to fill the `VertList` and `FaceIDList` with data.
+##### 6.1 In the `DoSomething()` method, add code to convert mesh quad faces to triangles and flip the mesh.
 
 ```csharp
 [UFunction, BlueprintCallable]
@@ -244,7 +240,7 @@ public void DoSomething()
 
 > NOTE: In order for the mesh to be displayed and oriented correctly, we must convert quad faces to triangles and flip the mesh.
 
-##### 6.3 Create methods to retrieve the mesh vertex and face data. These methods should be decorated with `[UFunction, BlueprintCallable]`.
+##### 6.2 Create methods to retrieve the mesh vertex and face data. These methods should be decorated with `[UFunction, BlueprintCallable]`.
 ```csharp
 [UFunction, BlueprintCallable]
 public List<FVector> GetVertices()
@@ -270,9 +266,9 @@ public IList<int> GetFaceIds()
 }
 ```
 
-##### 6.4 Update the Blueprint to include this functionality.
+##### 6.3 Update the Blueprint to include this functionality.
 
 ![image](https://user-images.githubusercontent.com/1014562/66745315-e9f5c980-ee7e-11e9-9528-64f38a888ad6.png)
 
-##### 6.5 Save and compile the modified blueprint. Close the Blueprint editor, and press `Play`. You should see s large sphere in the scene.
+##### 6.4 Save and compile the modified blueprint. Close the Blueprint editor, and press `Play`. You should see s large sphere in the scene.
 
